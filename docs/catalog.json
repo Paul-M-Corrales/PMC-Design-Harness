@@ -1,0 +1,186 @@
+{
+ "agents": {
+  "design-creative": {
+   "purpose": "Concept exploration",
+   "when": "Before writing a storyboard",
+   "activate": "Name it, or through design-pmc",
+   "inputs": "Request, audience, available material",
+   "outputs": "3 to 5 concepts",
+   "dependencies": "None",
+   "permissions": "Read, Write, Edit, Glob, Grep",
+   "example": "\"Use design-creative: concepts for a 20 s piece about recycling\"",
+   "limitations": "Cannot judge whether an idea will work",
+   "status": "Implemented; behaviour with a live model not evaluated."
+  },
+  "design-scriptwriter": {
+   "purpose": "Timed storyboard",
+   "when": "After a concept is chosen",
+   "activate": "Name it, or through design-pmc",
+   "inputs": "Chosen concept",
+   "outputs": "Storyboard JSON",
+   "dependencies": "Node 22+, pmcd storyboard",
+   "permissions": "Read, Write, Edit, Bash, Glob, Grep",
+   "example": "\"Use design-scriptwriter on concept 2\"",
+   "limitations": "Checks use Spanish-language patterns for claims",
+   "status": "Implemented; behaviour with a live model not evaluated."
+  },
+  "design-director": {
+   "purpose": "Scene file and render",
+   "when": "After the storyboard passes",
+   "activate": "Name it, or through design-pmc",
+   "inputs": "Storyboard, project assets",
+   "outputs": "pmcd.scene/1 JSON, stills, MP4",
+   "dependencies": "Node 22+, ffmpeg, Chromium-based browser",
+   "permissions": "Read, Write, Edit, Bash, Glob, Grep",
+   "example": "\"Use design-director to build the scene\"",
+   "limitations": "Scenes of 8 to 40 s",
+   "status": "Implemented; behaviour with a live model not evaluated."
+  },
+  "design-critic": {
+   "purpose": "Blind review of a render",
+   "when": "After each render, new invocation",
+   "activate": "Name it, or through design-pmc",
+   "inputs": "Folder of extracted frames",
+   "outputs": "Two scored readings",
+   "dependencies": "Frame extraction tool",
+   "permissions": "Read, Glob",
+   "example": "\"Use design-critic on out/frames\"",
+   "limitations": "Blindness is instructed, not enforced; cannot hear audio",
+   "status": "Implemented; behaviour with a live model not evaluated."
+  },
+  "design-researcher": {
+   "purpose": "Reference research",
+   "when": "When web research is authorised",
+   "activate": "Name it",
+   "inputs": "Question or topic",
+   "outputs": "Signals marked as hypotheses",
+   "dependencies": "Web search",
+   "permissions": "Read, Write, WebSearch",
+   "example": "\"Use design-researcher: openings used in science shorts\"",
+   "limitations": "Findings are hypotheses",
+   "status": "Implemented; behaviour with a live model not evaluated."
+  },
+  "design-message-reviewer": {
+   "purpose": "Message comprehension review",
+   "when": "Before rendering a storyboard that must persuade or explain",
+   "activate": "Name it",
+   "inputs": "Storyboard",
+   "outputs": "Review with a 1 to 5 score",
+   "dependencies": "None",
+   "permissions": "Read, Write",
+   "example": "\"Use design-message-reviewer on storyboard.json\"",
+   "limitations": "One model's reading, not a user test",
+   "status": "Implemented; behaviour with a live model not evaluated."
+  }
+ },
+ "skills": {
+  "design-pmc": {
+   "purpose": "Coordinate a full piece",
+   "when": "When you want an animated piece end to end",
+   "activate": "/design-pmc <request>",
+   "inputs": "Request",
+   "outputs": "Scene, MP4, QA and review report",
+   "dependencies": "design-* agents, engine",
+   "permissions": "Host defaults plus the guard",
+   "example": "/design-pmc 20-second animation explaining the water cycle",
+   "limitations": "See the limits section of the skill",
+   "status": "Implemented; behaviour with a live model not evaluated."
+  },
+  "animation-performance": {
+   "purpose": "Animation performance",
+   "when": "Janky or slow UI animation",
+   "activate": "/animation-performance or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/animation-performance",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  },
+  "animation-vocabulary": {
+   "purpose": "Shared vocabulary for motion",
+   "when": "When describing motion",
+   "activate": "/animation-vocabulary or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/animation-vocabulary",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  },
+  "break-ui": {
+   "purpose": "Stress-test a UI",
+   "when": "Before shipping an interface",
+   "activate": "/break-ui or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/break-ui",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  },
+  "choreograph": {
+   "purpose": "Sequencing of animations",
+   "when": "Multi-element transitions",
+   "activate": "/choreograph or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/choreograph",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  },
+  "emil-design-eng": {
+   "purpose": "Design engineering judgement",
+   "when": "Polishing interfaces",
+   "activate": "/emil-design-eng or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/emil-design-eng",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  },
+  "improve-animations": {
+   "purpose": "Audit and plan animation improvements",
+   "when": "Existing animated UI",
+   "activate": "/improve-animations or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/improve-animations",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  },
+  "mobile-native": {
+   "purpose": "Native-feeling mobile web",
+   "when": "Mobile web UI",
+   "activate": "/mobile-native or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/mobile-native",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  },
+  "review-animations": {
+   "purpose": "Strict animation review",
+   "when": "Reviewing motion code",
+   "activate": "/review-animations or ask for it",
+   "inputs": "UI code or a description",
+   "outputs": "Guidance or review text",
+   "dependencies": "None",
+   "permissions": "Host defaults",
+   "example": "/review-animations",
+   "limitations": "Aimed at web interface motion, not at this video engine",
+   "status": "Copied unmodified from emilkowalski/skills at commit 64eb3de (MIT); not re-tested here."
+  }
+ }
+}

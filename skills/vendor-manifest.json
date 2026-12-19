@@ -1,0 +1,223 @@
+{
+ "format": "pmcd.vendored-skills/1",
+ "note": "Unmodified third-party skills, pinned to a commit, one SHA-256 per file.",
+ "selected": [
+  {
+   "id": "emil-design-eng",
+   "applied_as": "Design engineering judgement for interface polish and animation.",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/emil-design-eng",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "emil-design-eng/SKILL.md",
+     "sha256": "9b54d1a70cae6b69c36d7f125a908451b2767706ab6e41a4c575316aff9e9bac",
+     "bytes": 28941
+    }
+   ]
+  },
+  {
+   "id": "review-animations",
+   "applied_as": "Strict animation review (explicit invocation only).",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/review-animations",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "review-animations/SKILL.md",
+     "sha256": "665d19fe80592bf7c9d0b073c2fed287ee86eee0c8197f2dfd82fb217aa65b57",
+     "bytes": 8422
+    },
+    {
+     "path": "review-animations/STANDARDS.md",
+     "sha256": "d1c6981a99ca5b4bd10f932e56becabdc41b60f3426600c180b82f119ba9b26d",
+     "bytes": 10535
+    }
+   ]
+  },
+  {
+   "id": "improve-animations",
+   "applied_as": "Audit of the animation code with a prioritised fix plan.",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/improve-animations",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "improve-animations/AUDIT.md",
+     "sha256": "72cfa8cfd4eaebd13145980cbad1bd2806d2f129a80d9cf05d9b8121e801c90a",
+     "bytes": 8178
+    },
+    {
+     "path": "improve-animations/PLAN-TEMPLATE.md",
+     "sha256": "2c63f82f9261a931180369b51364f4ba7adef45d9561a7b268e67c811db7ea2d",
+     "bytes": 2987
+    },
+    {
+     "path": "improve-animations/SKILL.md",
+     "sha256": "277928e285008f508b06d1440f726b04f0ce097ae461fba1f3869d3a57920f3e",
+     "bytes": 8779
+    }
+   ]
+  },
+  {
+   "id": "choreograph",
+   "applied_as": "Designs multi-element motion sequences.",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/choreograph",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "choreograph/RECIPES.md",
+     "sha256": "82661977342f8aa99edb281435ee3e0f85b46a90055be008195a49a70b8a2fc4",
+     "bytes": 10366
+    },
+    {
+     "path": "choreograph/SKILL.md",
+     "sha256": "387687d3052b703885d2fbd2459fea46d6312f857535eedfa48172c19475b82c",
+     "bytes": 15836
+    }
+   ]
+  },
+  {
+   "id": "animation-performance",
+   "applied_as": "Finds the cause of choppy motion.",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/animation-performance",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "animation-performance/SKILL.md",
+     "sha256": "c346e074f9fc59b55d45540bcd965ee0a567afc107b3266c0f6146d28abea627",
+     "bytes": 14224
+    }
+   ]
+  },
+  {
+   "id": "mobile-native",
+   "applied_as": "Makes a web app feel native on phones.",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/mobile-native",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "mobile-native/SKILL.md",
+     "sha256": "dfdc6a90bf9fdb3bc2665f09a3a00318e8fe99c92b739044e665eb926233773c",
+     "bytes": 17218
+    }
+   ]
+  },
+  {
+   "id": "break-ui",
+   "applied_as": "Stress-tests a component with hostile content.",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/break-ui",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "break-ui/CATALOG.md",
+     "sha256": "620d7af0edb99e87298289f5026b0a2c10bfce030f948b96086a1b5a5bb604e2",
+     "bytes": 8350
+    },
+    {
+     "path": "break-ui/SKILL.md",
+     "sha256": "939558eb01c9a13856d3963157bae3118c5e2cda86c1e9f6611f16ae92716548",
+     "bytes": 14837
+    }
+   ]
+  },
+  {
+   "id": "animation-vocabulary",
+   "applied_as": "Names motion effects precisely.",
+   "targets": [
+    "claude-code",
+    "codex"
+   ],
+   "source": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "path": "skills/animation-vocabulary",
+    "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+    "commit_date": "2026-11-15",
+    "license": "MIT",
+    "license_file": "LICENSE.emilkowalski-skills.txt",
+    "fetched": "2026-11-21"
+   },
+   "files": [
+    {
+     "path": "animation-vocabulary/SKILL.md",
+     "sha256": "c0cf06e439d4544dce560395264a71cb666b3e0d0bea3bb21f6c4e4845f64a73",
+     "bytes": 13542
+    }
+   ]
+  }
+ ]
+}

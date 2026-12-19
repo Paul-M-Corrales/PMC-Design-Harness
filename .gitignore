@@ -1,0 +1,12 @@
+node_modules/
+out/
+brands/*/data/
+.env
+.env.*
+!.env.example
+secrets/
+tools/venv*/
+tools/models/
+__pycache__/
+*.log
+examples/quickstart/brands/demo/assets/

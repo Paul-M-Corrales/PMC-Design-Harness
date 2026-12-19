@@ -1,0 +1,186 @@
+{
+ "format": "pmcd.scene/1",
+ "brand": "demo",
+ "id": "luciernaga-vertical",
+ "seconds": 15,
+ "experimento": true,
+ "lienzo": {
+  "ancho": 1080,
+  "alto": 1920
+ },
+ "fondo": [
+  "#1d2b53",
+  "#3b6ea5"
+ ],
+ "vineta": 0.35,
+ "objetos": [
+  {
+   "tipo": "elipse",
+   "x": 540.0,
+   "y": 1824.0,
+   "rx": 756.0,
+   "ry": 230.39999999999998,
+   "relleno": "#2f6b4f"
+  },
+  {
+   "tipo": "personaje",
+   "nombre": "lumo",
+   "x": 324.0,
+   "y": 1190.4,
+   "alto": 900,
+   "tramos": [
+    {
+     "t0": 0,
+     "t1": 5,
+     "gesto": "senala",
+     "cara": "sorpresa",
+     "habla": 2.4
+    },
+    {
+     "t0": 5,
+     "t1": 10,
+     "gesto": "quieto",
+     "cara": "duda"
+    },
+    {
+     "t0": 10,
+     "t1": 15,
+     "gesto": "pulgar",
+     "cara": "feliz",
+     "habla": 1.5
+    }
+   ]
+  },
+  {
+   "tipo": "personaje",
+   "nombre": "pipa",
+   "x": 777.6,
+   "y": 1228.8,
+   "alto": 850,
+   "tramos": [
+    {
+     "t0": 0.6,
+     "t1": 5,
+     "gesto": "quieto",
+     "cara": "duda"
+    },
+    {
+     "t0": 5,
+     "t1": 10,
+     "gesto": "papel",
+     "cara": "feliz",
+     "habla": 2.6
+    },
+    {
+     "t0": 10,
+     "t1": 15,
+     "gesto": "pulgar",
+     "cara": "feliz"
+    }
+   ]
+  },
+  {
+   "tipo": "texto",
+   "texto": "¿Viste esa luz?",
+   "x": 540.0,
+   "y": 268.8,
+   "tamano": 84,
+   "desde": 0.3,
+   "hasta": 5
+  },
+  {
+   "tipo": "texto",
+   "texto": "¡Es una luciérnaga!",
+   "x": 540.0,
+   "y": 268.8,
+   "tamano": 84,
+   "desde": 5,
+   "hasta": 10
+  },
+  {
+   "tipo": "texto",
+   "texto": "Vamos a seguirla",
+   "x": 540.0,
+   "y": 268.8,
+   "tamano": 84,
+   "desde": 10
+  },
+  {
+   "tipo": "particulas",
+   "x": 540.0,
+   "y": 768.0,
+   "desde": 5,
+   "n": 40,
+   "semilla": 7,
+   "modo": "flotar",
+   "colores": [
+    "#ffe066",
+    "#fff3b0"
+   ],
+   "area": {
+    "ancho": 1080,
+    "alto": 960.0
+   },
+   "tam": [
+    5,
+    12
+   ],
+   "brillo": 14
+  }
+ ],
+ "camara": [
+  {
+   "t": 0,
+   "x": 540.0,
+   "y": 960.0,
+   "z": 1
+  },
+  {
+   "t": 5,
+   "x": 540.0,
+   "y": 960.0,
+   "z": 1.06
+  },
+  {
+   "t": 15,
+   "x": 540.0,
+   "y": 960.0,
+   "z": 1
+  }
+ ],
+ "cortes": [
+  5,
+  10
+ ],
+ "sonido": {
+  "musica": {
+   "id": "exp-musica-3",
+   "volumen": 0.45
+  },
+  "ambiente": [
+   {
+    "id": "exp-riser-2",
+    "t0": 0,
+    "t1": 2,
+    "volumen": 0.3
+   }
+  ],
+  "efectos": [
+   {
+    "id": "exp-pop-1",
+    "t": 0.3,
+    "rol": "texto"
+   },
+   {
+    "id": "exp-whoosh-4",
+    "t": 5,
+    "rol": "corte"
+   },
+   {
+    "id": "exp-ding-5",
+    "t": 10,
+    "rol": "cierre"
+   }
+  ]
+ }
+}
