@@ -4,7 +4,7 @@
 
 **Marco de producción creativa y audiovisual con IA.**
 
-[English](README.md) · [Catálogo](docs/CATALOG.md) · [Formato de escena](docs/scene-format.md) · [PMC Harness](https://github.com/Paul-M-Corrales/PMC-Harness)
+[English](README.md) · [Catálogo](docs/CATALOG.es.md) · [Formato de escena](docs/scene-format.es.md) · [PMC Harness](https://github.com/Paul-M-Corrales/PMC-Harness)
 
 Creado por **Paúl Matías Corrales**. Licencia MIT.
 
@@ -38,7 +38,7 @@ Para quienes desarrollan, crean o enseñan y quieren piezas cortas reproducibles
 ## Arquitectura
 
 ```mermaid
-flowchart LR
+flowchart TD
   U[Vos] -->|/design-pmc| S[skill design-pmc]
   S --> C[design-creative]
   S --> W[design-scriptwriter]
@@ -78,18 +78,36 @@ El coordinador es la sesión principal que ejecuta la skill `design-pmc`.
 
 ## Skills
 
-- `design-pmc`: coordina una pieza desde el pedido hasta el informe.
-- Ocho skills sin modificar de [Emil Kowalski](https://github.com/emilkowalski/skills) (MIT) sobre animación de interfaces: `animation-performance`, `animation-vocabulary`, `break-ui`, `choreograph`, `emil-design-eng`, `improve-animations`, `mobile-native`, `review-animations`. Apuntan a interfaces web, no a este motor de video.
+| Skill | Qué hace |
+| --- | --- |
+| `design-pmc` | Coordina una pieza desde el pedido hasta el informe |
+| `emil-design-eng` | Criterio de ingeniería de diseño para pulir interfaces |
+| `review-animations` | Revisión estricta del código de animaciones (invocación explícita) |
+| `improve-animations` | Auditoría de animaciones con plan de correcciones |
+| `animation-vocabulary` | Pone nombre preciso a efectos de movimiento |
+| `animation-performance` | Busca por qué una animación se traba |
+| `break-ui` | Somete un componente a contenido extremo |
+| `choreograph` | Diseña el movimiento conjunto de varios elementos |
+| `mobile-native` | Hace que una app web se sienta nativa en el teléfono |
 
-Entradas, salidas, permisos y límites: [docs/CATALOG.md](docs/CATALOG.md) (en inglés).
+Las últimas ocho son skills sin modificar de [Emil Kowalski](https://github.com/emilkowalski/skills) (MIT). Apuntan a interfaces web, no a este motor de video. Entradas, salidas, permisos y límites: [docs/CATALOG.es.md](docs/CATALOG.es.md).
 
-## Herramientas y motor
+## Comandos, herramientas y motor
 
-```text
-pmcd doctor | validate | render | storyboard | check-video
-```
+Se ejecutan como `node bin/pmcd.mjs <comando>`; con `--project <carpeta>` apuntan a otra carpeta.
 
-Se ejecuta con `node bin/pmcd.mjs`. Usa Node sin paquetes obligatorios, un navegador basado en Chromium mediante el protocolo DevTools y ffmpeg.
+| Comando | Qué hace |
+| --- | --- |
+| `pmcd doctor` | Comprueba Node, ffmpeg y el navegador |
+| `pmcd validate <escena.json>` | Valida una escena sin renderizar |
+| `pmcd render <escena.json> [--stills 1,2.5]` | Renderiza un MP4, o solo los cuadros pedidos |
+| `pmcd storyboard <guion.json>` | Controles de tiempos y veracidad antes del render |
+| `pmcd check-video <mp4> [ancho alto minS maxS]` | Control técnico de un video terminado |
+| `node bin/install.mjs --target <carpeta> [--vendor] [--dry-run] [--force] [--uninstall]` | Instala en un proyecto |
+| `node engine/tools/extract-frames.mjs <mp4> <prefijo> <t1> ...` | Cuadros fijos para la revisión a ciegas |
+| `npm run catalog` | Regenera el catálogo |
+
+El motor usa Node sin paquetes npm obligatorios, un navegador basado en Chromium por el protocolo DevTools y ffmpeg.
 
 ## Orquestación, memoria y aprendizaje
 
@@ -150,7 +168,7 @@ En Claude Code, en un proyecto donde esté instalado:
 /design-pmc Una animación vertical de 20 segundos que explique por qué las hojas cambian de color
 ```
 
-**Antes de tu primer video propio:** el proyecto necesita `brands/<marca>/design/recursos-banco.json` (con `{"assets":[]}` alcanza para empezar) y, además, tu audio con licencia registrado ahí o un archivo de excepción de sonido que escribís vos como dueño del proyecto. Ver [formato de escena](docs/scene-format.md#sound). Sin eso solo se pueden producir cuadros fijos.
+**Antes de tu primer video propio:** el proyecto necesita `brands/<marca>/design/recursos-banco.json` (con `{"assets":[]}` alcanza para empezar) y, además, tu audio con licencia registrado ahí o un archivo de excepción de sonido que escribís vos como dueño del proyecto. Ver [formato de escena](docs/scene-format.es.md#sound-sonido). Sin eso solo se pueden producir cuadros fijos.
 
 ## Ejemplos y casos de uso
 
@@ -191,7 +209,7 @@ Versión 0.1.0 en Windows 11, Node 24 y ffmpeg 9: 21 pruebas, 0 fallos, incluido
 | --- | --- |
 | Falta `ffmpeg` | Instalalo o definí `PMCD_FFMPEG` |
 | Falta `browser` | Definí `PMCD_CHROME` |
-| "no hay una excepción de sonido" | El sonido sintetizado necesita `excepcion-sonido.json`: [formato de escena](docs/scene-format.md#sound) |
+| "no hay una excepción de sonido" | El sonido sintetizado necesita `excepcion-sonido.json`: [formato de escena](docs/scene-format.es.md#sound-sonido) |
 | "campo no admitido" | La escena tiene un campo desconocido |
 
 ## Limitaciones

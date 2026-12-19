@@ -38,7 +38,7 @@ Developers, creators and teachers who want reproducible short pieces (explainers
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
   U[You] -->|/design-pmc| S[design-pmc skill]
   S --> C[design-creative]
   S --> W[design-scriptwriter]
@@ -78,18 +78,36 @@ The coordinator is the main session running the `design-pmc` skill.
 
 ## Skills
 
-- `design-pmc`: coordinates a piece from request to report.
-- Eight unmodified skills by [Emil Kowalski](https://github.com/emilkowalski/skills) (MIT) about interface animation craft: `animation-performance`, `animation-vocabulary`, `break-ui`, `choreograph`, `emil-design-eng`, `improve-animations`, `mobile-native`, `review-animations`. They target web interfaces, not this video engine.
+| Skill | What it does |
+| --- | --- |
+| `design-pmc` | Coordinates a piece from request to report |
+| `emil-design-eng` | Design-engineering judgement for interface polish |
+| `review-animations` | Strict review of animation code (explicit invocation) |
+| `improve-animations` | Audit of animation code with a fix plan |
+| `animation-vocabulary` | Names motion effects precisely |
+| `animation-performance` | Finds why an animation stutters |
+| `break-ui` | Stress-tests a component with hostile content |
+| `choreograph` | Designs motion of several elements together |
+| `mobile-native` | Makes a web app feel native on phones |
 
-Inputs, outputs, permissions and limits: [docs/CATALOG.md](docs/CATALOG.md).
+The last eight are unmodified skills by [Emil Kowalski](https://github.com/emilkowalski/skills) (MIT). They target web interfaces, not this video engine. Inputs, outputs, permissions and limits: [docs/CATALOG.md](docs/CATALOG.md).
 
-## Tools and engine
+## Commands, tools and engine
 
-```text
-pmcd doctor | validate | render | storyboard | check-video
-```
+Run as `node bin/pmcd.mjs <command>`; add `--project <dir>` to point at another folder.
 
-`node bin/pmcd.mjs` runs it. Node with no required npm packages, a Chromium-based browser over the DevTools protocol, and ffmpeg.
+| Command | What it does |
+| --- | --- |
+| `pmcd doctor` | Checks Node, ffmpeg and the browser |
+| `pmcd validate <scene.json>` | Validates a scene without rendering |
+| `pmcd render <scene.json> [--stills 1,2.5]` | Renders an MP4, or only the requested frames |
+| `pmcd storyboard <board.json>` | Timing and honesty checks before rendering |
+| `pmcd check-video <mp4> [width height minS maxS]` | Technical QA of a finished video |
+| `node bin/install.mjs --target <dir> [--vendor] [--dry-run] [--force] [--uninstall]` | Installs into a project |
+| `node engine/tools/extract-frames.mjs <mp4> <prefix> <t1> ...` | Still frames for the blind review |
+| `npm run catalog` | Regenerates the catalogue |
+
+The engine uses Node with no required npm packages, a Chromium-based browser over the DevTools protocol, and ffmpeg.
 
 ## Orchestration, memory and learning
 

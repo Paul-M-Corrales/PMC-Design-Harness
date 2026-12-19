@@ -1,5 +1,7 @@
 # Scene format `pmcd.scene/1`
 
+[Español](scene-format.es.md)
+
 A scene is data, not code. You describe characters, shapes, text, animation, camera and sound in JSON; a fixed program validates it and draws it. The input cannot contain HTML, CSS, expressions or URLs. Unknown fields are rejected.
 
 Field names are in Spanish. The tables below give their meaning.
