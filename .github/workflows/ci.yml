@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main, ci]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Install ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      # Fails the job when ffmpeg or the browser is missing, so the render test can never be skipped silently.
+      - run: node bin/pmcd.mjs doctor
+      - run: node --test "tests/**/*.test.mjs"
+      - run: node tools/catalog.mjs --check
+      - name: Install into an empty project and render a still
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/p"
+          node bin/install.mjs --target "$RUNNER_TEMP/p" --vendor
+          cp -r examples/quickstart/. "$RUNNER_TEMP/p/"
+          cd "$RUNNER_TEMP/p" && node .pmc-design/bin/pmcd.mjs render scene-horizontal.json --stills 2
