@@ -6,7 +6,7 @@ import path from 'node:path';
 import { killTree, treeSpawnOptions } from './kill-tree.mjs';
 import { entornoDeRender } from './entorno-render.mjs';
 
-const CANDIDATES = [process.env.PMCD_CHROME, '/usr/bin/chromium-browser', 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
+const CANDIDATES = [process.env.PMCD_CHROME, '/usr/bin/google-chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean);
 export const findChrome = () => CANDIDATES.find((p) => { try { return fs.statSync(p).isFile(); } catch { return false; } }) ?? null;
 
 export const SIN_PRIVILEGIOS = 65534;
