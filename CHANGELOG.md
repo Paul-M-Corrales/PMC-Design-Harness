@@ -2,6 +2,15 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-19
+
+### Added
+- Continuous integration on Windows, Linux and macOS (Node 22 and 24).
+- Skill and command tables, Spanish catalogue and Spanish scene format.
+
+### Fixed
+- On Linux, Google Chrome is now tried before the distribution Chromium, which may fail to start.
+
 ## [0.1.0] - 2026-12-19
 
 First public release.

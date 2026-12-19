@@ -4,6 +4,8 @@
 
 **Marco de producción creativa y audiovisual con IA.**
 
+[![CI](https://github.com/Paul-M-Corrales/PMC-Design-Harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Paul-M-Corrales/PMC-Design-Harness/actions/workflows/ci.yml)
+
 [English](README.md) · [Catálogo](docs/CATALOG.es.md) · [Formato de escena](docs/scene-format.es.md) · [PMC Harness](https://github.com/Paul-M-Corrales/PMC-Harness)
 
 Creado por **Paúl Matías Corrales**. Licencia MIT.
@@ -181,7 +183,8 @@ En Claude Code, en un proyecto donde esté instalado:
 | Entorno | Estado |
 | --- | --- |
 | Local, Windows 11 | Pruebas aprobadas, renders verificados |
-| Local, Linux o macOS | No verificado. Sin voces ni OCR de Windows |
+| Motor e instalador en Linux y macOS (GitHub Actions, Node 22 y 24) | Las pruebas pasan, con un render real. Sin voces ni OCR de Windows |
+| Claude Code en Linux o macOS | No verificado |
 | Claude Code en la web | No verificado. El entorno necesita ffmpeg y un navegador |
 
 ## Uso junto con PMC Harness
@@ -195,7 +198,7 @@ npm test
 npm run catalog:check
 ```
 
-Versión 0.1.0 en Windows 11, Node 24 y ffmpeg 9: 21 pruebas, 0 fallos, incluido un render real.
+Versión 0.1.1, [GitHub Actions](https://github.com/Paul-M-Corrales/PMC-Design-Harness/actions/workflows/ci.yml): 21 pruebas, 0 fallos, con un render real, en Ubuntu, Windows y macOS con Node 22 y 24.
 
 ## Actualización y vuelta atrás
 
@@ -220,6 +223,7 @@ Versión 0.1.0 en Windows 11, Node 24 y ffmpeg 9: 21 pruebas, 0 fallos, incluido
 - Las escenas no llevan pista de voz.
 - Las claves de la escena, los identificadores del código, muchos mensajes y los patrones de afirmaciones están en español.
 - Ningún control decide si la pieza es buena. Una persona la escucha y la aprueba.
+- La prueba de render de punta a punta se colgó una vez en CI (Ubuntu, Node 22) y pasó al repetirla. No se conoce la causa: si un render no termina, detenelo y volvé a ejecutarlo.
 
 ## Costos externos
 
@@ -227,7 +231,7 @@ Gratuito y local. Claude Code requiere tu propia suscripción o acceso por API. 
 
 ## Hoja de ruta
 
-Verificar Linux y la nube; pista de voz con un motor local de texto a voz; sincronía labial por fonemas; zonas seguras para video horizontal; comando para el control de legibilidad; más personajes de ejemplo. Son intenciones, no compromisos.
+Verificar Claude Code en Linux, macOS y la nube; pista de voz con un motor local de texto a voz; sincronía labial por fonemas; zonas seguras para video horizontal; comando para el control de legibilidad; más personajes de ejemplo. Son intenciones, no compromisos.
 
 ## Contribuir, licencias y autoría
 

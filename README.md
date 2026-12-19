@@ -4,6 +4,8 @@
 
 **AI-Powered Creative and Audiovisual Production Framework.**
 
+[![CI](https://github.com/Paul-M-Corrales/PMC-Design-Harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Paul-M-Corrales/PMC-Design-Harness/actions/workflows/ci.yml)
+
 [Español](README.es.md) · [Catalogue](docs/CATALOG.md) · [Scene format](docs/scene-format.md) · [PMC Harness](https://github.com/Paul-M-Corrales/PMC-Harness)
 
 Created by **Paúl Matías Corrales**. MIT licence.
@@ -181,7 +183,8 @@ In Claude Code, in a project where it is installed:
 | Environment | State |
 | --- | --- |
 | Local, Windows 11 | Tests pass, renders verified |
-| Local, Linux or macOS | Not verified. No Windows voices or OCR |
+| Engine and installer on Linux and macOS (GitHub Actions, Node 22 and 24) | Tests pass, including a real render. No Windows voices or OCR |
+| Claude Code itself on Linux or macOS | Not verified |
 | Claude Code on the web | Not verified. The environment needs ffmpeg and a browser |
 
 ## Using it with PMC Harness
@@ -195,7 +198,7 @@ npm test
 npm run catalog:check
 ```
 
-Version 0.1.0 on Windows 11, Node 24, ffmpeg 9: 21 tests, 0 failures, including a real render.
+Version 0.1.1, [GitHub Actions](https://github.com/Paul-M-Corrales/PMC-Design-Harness/actions/workflows/ci.yml): 21 tests, 0 failures, including a real render, on Ubuntu, Windows and macOS runners with Node 22 and 24.
 
 ## Update and rollback
 
@@ -220,6 +223,7 @@ Version 0.1.0 on Windows 11, Node 24, ffmpeg 9: 21 tests, 0 failures, including 
 - No voice track in scenes.
 - Scene keys, code identifiers, many messages and claim patterns are in Spanish.
 - No check decides whether a piece is good. A person listens and approves.
+- The end-to-end render test hung once in CI (Ubuntu, Node 22) and passed when run again. The cause is not known; if a render does not finish, stop it and run it again.
 
 ## External costs
 
@@ -227,7 +231,7 @@ Free and local. Claude Code needs your own subscription or API access. Tools you
 
 ## Roadmap
 
-Linux and Cloud verification; a voice track with a local text-to-speech engine; phoneme lip sync; safe-zone checks for horizontal video; CLI for the legibility check; more example characters. Intentions, not commitments.
+Claude Code verification on Linux, macOS and Cloud; a voice track with a local text-to-speech engine; phoneme lip sync; safe-zone checks for horizontal video; CLI for the legibility check; more example characters. Intentions, not commitments.
 
 ## Contributing, licences, authorship
 
